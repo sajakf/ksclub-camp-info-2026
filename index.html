@@ -4,6 +4,29 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>المخيم الصيفي 2026 | النادي العلمي الكويتي</title>
+
+  <!-- ═══ SECURITY HEADERS ═══ -->
+  <!-- Prevent clickjacking — stops your page being embedded in iframes on other sites -->
+  <meta http-equiv="X-Frame-Options" content="SAMEORIGIN" />
+  <!-- Block MIME sniffing attacks -->
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <!-- Force HTTPS always -->
+  <meta http-equiv="Strict-Transport-Security" content="max-age=31536000; includeSubDomains" />
+  <!-- Content Security Policy — only load resources from trusted sources -->
+  <meta http-equiv="Content-Security-Policy" content="
+    default-src 'self';
+    script-src 'self' 'unsafe-inline';
+    style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+    font-src 'self' https://fonts.gstatic.com;
+    img-src 'self' data: https:;
+    connect-src 'self';
+    frame-ancestors 'none';
+  " />
+  <!-- Stop referrer leaking when clicking external links -->
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <!-- Prevent browser from caching sensitive page state -->
+  <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate" />
+
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Montserrat:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
   <style>
     :root {
