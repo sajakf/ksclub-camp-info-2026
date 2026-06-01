@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="html-root">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>المخيم الصيفي 2026 | النادي العلمي الكويتي</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Montserrat:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy-deep:   #071120;
+      --navy-mid:    #0D1F3C;
+      --navy-light:  #162C54;
+      --navy-card:   #1A3461;
+      --gold:        #C9962A;
+      --gold-light:  #E4B84A;
+      --gold-pale:   #F5D98A;
+      --blue-accent: #3A7BD5;
+      --blue-glow:   #5B9EF4;
+      --text-primary:#E8EDF5;
+      --text-muted:  #8FA0BB;
+      --text-gold:   #E4B84A;
+      --border:      rgba(201,150,42,0.25);
+      --card-bg:     rgba(22,44,84,0.7);
+      --glass:       rgba(13,31,60,0.85);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Cairo', 'Montserrat', sans-serif;
+      background: var(--navy-deep);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    body.ltr { font-family: 'Montserrat', 'Cairo', sans-serif; }
+
+    /* ─── CANVAS STARS ─── */
+    #stars-canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ─── LAYOUT ─── */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+    section { position: relative; z-index: 1; }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: rgba(7,17,32,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: all 0.3s ease;
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 32px; max-width: 1300px; margin: 0 auto;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 12px; }
+    .logo-icon {
+      width: 46px; height: 46px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--blue-accent));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; flex-shrink: 0;
+      box-shadow: 0 0 18px rgba(201,150,42,0.4);
+    }
+    .logo-text { line-height: 1.2; }
+    .logo-text .main { font-size: 14px; font-weight: 700; color: var(--text-primary); }
+    .logo-text .sub { font-size: 11px; color: var(--gold); font-weight: 400; }
+
+    .nav-links { display: flex; gap: 6px; align-items: center; }
+    .nav-links a {
+      color: var(--text-muted); font-size: 13px; font-weight: 600;
+      padding: 6px 14px; border-radius: 6px; text-decoration: none;
+      transition: all 0.2s;
+    }
+    .nav-links a:hover { color: var(--text-primary); background: rgba(255,255,255,0.06); }
+
+    .lang-toggle {
+      background: var(--navy-light); border: 1px solid var(--border);
+      color: var(--gold); font-size: 12px; font-weight: 700;
+      padding: 6px 14px; border-radius: 20px; cursor: pointer;
+      transition: all 0.2s; letter-spacing: 1px;
+    }
+    .lang-toggle:hover { background: var(--gold); color: var(--navy-deep); }
+
+    /* ─── HERO ─── */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center;
+      background: radial-gradient(ellipse 80% 60% at 50% 30%, rgba(58,123,213,0.18) 0%, transparent 70%);
+      padding: 120px 24px 80px;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(201,150,42,0.12); border: 1px solid var(--border);
+      padding: 6px 20px; border-radius: 40px; font-size: 13px;
+      color: var(--gold-light); margin-bottom: 28px;
+      animation: fadeDown 0.8s ease;
+    }
+    .hero-badge span { width: 6px; height: 6px; background: var(--gold); border-radius: 50%; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.4)} }
+    @keyframes fadeDown { from{opacity:0;transform:translateY(-20px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+
+    .hero-title {
+      font-size: clamp(2.6rem, 6vw, 5.2rem);
+      font-weight: 900; line-height: 1.15;
+      background: linear-gradient(135deg, #ffffff 0%, var(--gold-pale) 50%, var(--gold) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 10px;
+      animation: fadeUp 1s ease 0.2s both;
+    }
+    .hero-sub {
+      font-size: clamp(1.4rem, 3vw, 2.6rem);
+      color: var(--blue-glow); font-weight: 600; margin-bottom: 24px;
+      animation: fadeUp 1s ease 0.4s both;
+    }
+    .hero-desc {
+      font-size: 16px; color: var(--text-muted); max-width: 620px; margin: 0 auto 48px;
+      line-height: 1.8; animation: fadeUp 1s ease 0.6s both;
+    }
+    .hero-stats {
+      display: flex; gap: 40px; justify-content: center; flex-wrap: wrap;
+      animation: fadeUp 1s ease 0.8s both;
+    }
+    .stat-item { text-align: center; }
+    .stat-num { font-size: 2.4rem; font-weight: 900; color: var(--gold); display: block; }
+    .stat-label { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+    .hero-cta {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+      color: var(--navy-deep); font-size: 15px; font-weight: 800;
+      padding: 16px 36px; border-radius: 50px; text-decoration: none;
+      margin-bottom: 60px;
+      box-shadow: 0 8px 32px rgba(201,150,42,0.4);
+      transition: all 0.3s; animation: fadeUp 1s ease 0.7s both;
+    }
+    .hero-cta:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(201,150,42,0.55); }
+
+    /* ─── SECTION HEADERS ─── */
+    .section-header { text-align: center; margin-bottom: 60px; }
+    .section-label {
+      font-size: 12px; font-weight: 700; letter-spacing: 3px;
+      color: var(--gold); text-transform: uppercase; margin-bottom: 12px;
+      display: block;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 900;
+      color: var(--text-primary); margin-bottom: 16px;
+      line-height: 1.2;
+    }
+    .section-title span { color: var(--gold); }
+    .section-desc { font-size: 15px; color: var(--text-muted); max-width: 600px; margin: 0 auto; line-height: 1.8; }
+    .gold-line {
+      width: 60px; height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      border-radius: 2px; margin: 20px auto 0;
+    }
+
+    /* ─── HOW IT WORKS ─── */
+    #how { padding: 100px 0; }
+    .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; }
+    .step-card {
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: 16px; padding: 32px 24px; text-align: center;
+      backdrop-filter: blur(8px); transition: all 0.3s;
+      position: relative; overflow: hidden;
+    }
+    .step-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--blue-accent));
+    }
+    .step-card:hover { transform: translateY(-6px); border-color: var(--gold); box-shadow: 0 16px 40px rgba(0,0,0,0.3); }
+    .step-num {
+      width: 52px; height: 52px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: var(--navy-deep); font-size: 20px; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 20px;
+      box-shadow: 0 4px 16px rgba(201,150,42,0.35);
+    }
+    .step-icon { font-size: 32px; margin-bottom: 16px; display: block; }
+    .step-title { font-size: 16px; font-weight: 700; color: var(--text-primary); margin-bottom: 10px; }
+    .step-desc { font-size: 13px; color: var(--text-muted); line-height: 1.7; }
+
+    /* ─── SCHEDULE ─── */
+    #schedule { padding: 100px 0; background: linear-gradient(180deg, transparent, rgba(22,44,84,0.3) 50%, transparent); }
+
+    .gender-tabs { display: flex; gap: 0; margin-bottom: 48px; background: var(--navy-light); border-radius: 12px; padding: 4px; max-width: 340px; }
+    .gender-tabs .g-tab {
+      flex: 1; padding: 12px 24px; border: none; background: transparent;
+      color: var(--text-muted); font-size: 14px; font-weight: 700;
+      border-radius: 9px; cursor: pointer; transition: all 0.25s;
+      font-family: inherit;
+    }
+    .gender-tabs .g-tab.active { background: linear-gradient(135deg, var(--gold), var(--gold-light)); color: var(--navy-deep); }
+
+    .rounds-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+    .round-card {
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: 16px; padding: 28px 20px; text-align: center;
+      backdrop-filter: blur(8px); transition: all 0.3s; cursor: default;
+    }
+    .round-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+    .round-num {
+      font-size: 11px; font-weight: 700; letter-spacing: 2px;
+      color: var(--gold); text-transform: uppercase; margin-bottom: 12px;
+    }
+    .round-dates { font-size: 15px; font-weight: 800; color: var(--text-primary); margin-bottom: 10px; line-height: 1.4; }
+    .round-days {
+      display: inline-flex; gap: 4px; flex-wrap: wrap; justify-content: center; margin-top: 12px;
+    }
+    .day-chip {
+      background: rgba(58,123,213,0.2); border: 1px solid rgba(91,158,244,0.3);
+      color: var(--blue-glow); font-size: 11px; font-weight: 700;
+      padding: 3px 10px; border-radius: 20px;
+    }
+    .time-range {
+      margin-top: 14px; font-size: 12px; color: var(--text-muted);
+    }
+    .time-range strong { color: var(--gold-light); }
+
+    /* ─── WORKSHOPS ─── */
+    #workshops { padding: 100px 0; }
+    .workshop-controls {
+      display: flex; gap: 16px; flex-wrap: wrap; align-items: center; margin-bottom: 48px;
+    }
+    .tab-group { display: flex; gap: 0; background: var(--navy-light); border-radius: 10px; padding: 4px; }
+    .w-tab {
+      padding: 10px 20px; border: none; background: transparent;
+      color: var(--text-muted); font-size: 13px; font-weight: 700;
+      border-radius: 7px; cursor: pointer; transition: all 0.25s; font-family: inherit;
+    }
+    .w-tab.active { background: var(--navy-card); color: var(--gold); }
+    .tab-label { font-size: 12px; color: var(--text-muted); font-weight: 600; margin-bottom: 8px; }
+
+    .bundles-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
+    .bundle-card {
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: 18px; padding: 28px; backdrop-filter: blur(8px);
+      transition: all 0.3s; position: relative; overflow: hidden;
+    }
+    .bundle-card::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--gold), var(--blue-accent));
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .bundle-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+    .bundle-card:hover::after { opacity: 1; }
+    .bundle-num {
+      font-size: 11px; font-weight: 700; letter-spacing: 2px;
+      color: var(--gold); text-transform: uppercase; margin-bottom: 16px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .bundle-num::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+    .workshop-slot {
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px; padding: 16px; margin-bottom: 12px;
+    }
+    .slot-time {
+      font-size: 11px; color: var(--gold-light); font-weight: 700;
+      letter-spacing: 1px; margin-bottom: 6px;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .slot-time svg { opacity: 0.7; }
+    .slot-name { font-size: 16px; font-weight: 800; color: var(--text-primary); }
+    .slot-name-ar { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+    .bundle-icon { font-size: 28px; position: absolute; top: 24px; left: 24px; opacity: 0.6; }
+    html[dir="rtl"] .bundle-icon { left: auto; right: 24px; }
+    .slot-divider {
+      display: flex; align-items: center; gap: 10px; margin: 12px 0;
+      font-size: 11px; color: var(--text-muted);
+    }
+    .slot-divider::before, .slot-divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+    /* ─── TODDLER ─── */
+    #toddler { padding: 100px 0; }
+    .toddler-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 28px; }
+    .toddler-card {
+      background: linear-gradient(135deg, rgba(22,44,84,0.8), rgba(13,31,60,0.9));
+      border: 1px solid rgba(201,150,42,0.3); border-radius: 20px; padding: 36px 32px;
+      text-align: center; position: relative; overflow: hidden;
+    }
+    .toddler-card::before {
+      content: '';
+      position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+      background: radial-gradient(ellipse at center, rgba(201,150,42,0.06) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .toddler-age {
+      display: inline-block; background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: var(--navy-deep); font-size: 13px; font-weight: 800;
+      padding: 6px 20px; border-radius: 30px; margin-bottom: 24px;
+    }
+    .toddler-title { font-size: 20px; font-weight: 800; color: var(--text-primary); margin-bottom: 8px; }
+    .toddler-title-ar { font-size: 14px; color: var(--text-muted); margin-bottom: 20px; }
+    .workshop-option {
+      background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+      border-radius: 12px; padding: 18px; margin-bottom: 14px; text-align: start;
+    }
+    .option-label {
+      font-size: 13px; font-weight: 700; color: var(--gold);
+      letter-spacing: 1px; margin-bottom: 8px;
+    }
+    .option-days { font-size: 12px; color: var(--blue-glow); font-weight: 600; margin-bottom: 6px; }
+    .option-subjects { font-size: 13px; color: var(--text-primary); }
+    .option-time { font-size: 12px; color: var(--text-muted); margin-top: 6px; }
+
+    /* ─── SWIMMING ─── */
+    #swimming { padding: 80px 0; }
+    .swim-wrapper {
+      background: linear-gradient(135deg, rgba(22,44,84,0.7), rgba(13,31,60,0.8));
+      border: 1px solid rgba(58,123,213,0.3); border-radius: 24px;
+      padding: 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px;
+      align-items: center;
+    }
+    .swim-info .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(58,123,213,0.15); border: 1px solid rgba(58,123,213,0.3);
+      color: var(--blue-glow); font-size: 12px; font-weight: 700;
+      padding: 6px 16px; border-radius: 30px; margin-bottom: 20px;
+    }
+    .swim-title { font-size: 2rem; font-weight: 900; color: var(--text-primary); margin-bottom: 12px; line-height: 1.2; }
+    .swim-desc { font-size: 14px; color: var(--text-muted); line-height: 1.8; margin-bottom: 24px; }
+    .padi-badge {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: var(--navy-deep); font-size: 13px; font-weight: 800;
+      padding: 10px 22px; border-radius: 10px;
+    }
+    .swim-slots { display: flex; flex-direction: column; gap: 16px; }
+    .swim-slot {
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(91,158,244,0.2);
+      border-radius: 14px; padding: 22px 24px;
+      display: flex; align-items: center; gap: 16px;
+    }
+    .swim-slot-icon {
+      width: 48px; height: 48px; border-radius: 12px; flex-shrink: 0;
+      background: rgba(58,123,213,0.2); display: flex; align-items: center;
+      justify-content: center; font-size: 22px;
+    }
+    .swim-age { font-size: 12px; color: var(--blue-glow); font-weight: 700; margin-bottom: 4px; }
+    .swim-time-text { font-size: 16px; font-weight: 800; color: var(--text-primary); }
+    .swim-days { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+    /* ─── PRICING ─── */
+    #pricing { padding: 100px 0; }
+    .pricing-card {
+      max-width: 500px; margin: 0 auto;
+      background: linear-gradient(135deg, rgba(22,44,84,0.9), rgba(13,31,60,0.95));
+      border: 2px solid var(--gold); border-radius: 24px;
+      padding: 52px 48px; text-align: center;
+      position: relative; overflow: hidden;
+      box-shadow: 0 0 60px rgba(201,150,42,0.15);
+    }
+    .pricing-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 4px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
+    }
+    .price-label { font-size: 13px; color: var(--text-muted); font-weight: 600; margin-bottom: 8px; }
+    .price-amount {
+      font-size: 5rem; font-weight: 900; line-height: 1;
+      background: linear-gradient(135deg, var(--gold), var(--gold-pale));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .price-currency { font-size: 1.8rem; font-weight: 700; color: var(--gold-light); vertical-align: super; }
+    .price-desc { font-size: 14px; color: var(--text-muted); margin-top: 12px; line-height: 1.7; }
+    .price-includes { margin-top: 36px; text-align: start; }
+    .include-item {
+      display: flex; align-items: center; gap: 12px;
+      padding: 12px 0; border-bottom: 1px solid var(--border);
+      font-size: 14px; color: var(--text-primary);
+    }
+    .include-item:last-child { border-bottom: none; }
+    .include-item svg { color: var(--gold); flex-shrink: 0; }
+    .check { color: var(--gold); font-size: 18px; font-weight: 900; }
+
+    /* ─── CERTIFICATE ─── */
+    #certificate { padding: 80px 0; }
+    .cert-wrapper {
+      background: linear-gradient(135deg, rgba(201,150,42,0.08), rgba(22,44,84,0.6));
+      border: 1px solid var(--border); border-radius: 24px;
+      padding: 60px 48px; text-align: center;
+    }
+    .cert-icon { font-size: 64px; margin-bottom: 24px; display: block; }
+    .cert-title { font-size: 2rem; font-weight: 900; color: var(--text-primary); margin-bottom: 12px; }
+    .cert-title span { color: var(--gold); }
+    .cert-desc { font-size: 15px; color: var(--text-muted); max-width: 580px; margin: 0 auto; line-height: 1.8; }
+
+    /* ─── CONTACT ─── */
+    #contact { padding: 80px 0 60px; }
+    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 48px; }
+    .contact-card {
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: 16px; padding: 28px 20px; text-align: center;
+      backdrop-filter: blur(8px); transition: all 0.3s; text-decoration: none;
+    }
+    .contact-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+    .contact-icon { font-size: 30px; margin-bottom: 14px; display: block; }
+    .contact-label { font-size: 12px; color: var(--text-muted); font-weight: 600; margin-bottom: 6px; }
+    .contact-val { font-size: 15px; color: var(--text-primary); font-weight: 700; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      text-align: center; padding: 32px 24px;
+      border-top: 1px solid var(--border);
+      font-size: 13px; color: var(--text-muted);
+    }
+    footer span { color: var(--gold); }
+
+    /* ─── HIDDEN/SHOW ─── */
+    .hidden { display: none !important; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .swim-wrapper { grid-template-columns: 1fr; }
+      .pricing-card { padding: 36px 24px; }
+      .cert-wrapper { padding: 40px 24px; }
+      .hero-stats { gap: 24px; }
+    }
+
+    /* ─── GLOW ORBS ─── */
+    .orb {
+      position: absolute; border-radius: 50%; pointer-events: none; z-index: 0;
+      filter: blur(80px); opacity: 0.12;
+    }
+    .orb-gold { background: var(--gold); width: 400px; height: 400px; }
+    .orb-blue { background: var(--blue-accent); width: 500px; height: 500px; }
+
+    /* ─── SCROLL REVEAL ─── */
+    .reveal { opacity: 0; transform: translateY(30px); transition: all 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ─── PRINT / PDF ─── */
+    @media print {
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      #stars-canvas { display: none !important; }
+      nav { position: relative !important; }
+      .reveal { opacity: 1 !important; transform: none !important; }
+      .ws-panel { display: grid !important; }
+      #sched-boys { display: grid !important; }
+      body { background: #071120 !important; }
+      section { page-break-inside: avoid; }
+      .bundles-grid { page-break-inside: auto; }
+      .bundle-card { page-break-inside: avoid; }
+    }
+
+    /* Workshop data hidden content */
+    .ws-panel { display: none; }
+    .ws-panel.active { display: grid; }
+  </style>
+</head>
+<body>
+
+<canvas id="stars-canvas"></canvas>
+
+<!-- ═══════════ NAV ═══════════ -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">
+      <div class="logo-icon">🔬</div>
+      <div class="logo-text">
+        <div class="main" data-ar="النادي العلمي الكويتي" data-en="Kuwait Science Club">النادي العلمي الكويتي</div>
+        <div class="sub" data-ar="المخيم الصيفي ٢٠٢٦" data-en="Summer Camp 2026">المخيم الصيفي ٢٠٢٦</div>
+      </div>
+    </div>
+    <div class="nav-links">
+      <a href="#how" data-ar="كيف يعمل" data-en="How It Works">كيف يعمل</a>
+      <a href="#schedule" data-ar="الجدول" data-en="Schedule">الجدول</a>
+      <a href="#workshops" data-ar="ورش العمل" data-en="Workshops">ورش العمل</a>
+      <a href="#toddler" data-ar="الأطفال الصغار" data-en="Toddlers">الأطفال الصغار</a>
+      <a href="#swimming" data-ar="الغوص" data-en="Diving">الغوص</a>
+      <a href="#pricing" data-ar="الأسعار" data-en="Pricing">الأسعار</a>
+      <a href="#contact" data-ar="تواصل معنا" data-en="Contact">تواصل معنا</a>
+    </div>
+    <button class="lang-toggle" onclick="toggleLang()">EN</button>
+  </div>
+</nav>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section id="hero">
+  <div style="position:absolute;top:20%;right:10%;opacity:0.1;font-size:200px;pointer-events:none">⚗️</div>
+  <div style="position:absolute;bottom:15%;left:8%;opacity:0.08;font-size:180px;pointer-events:none">🔭</div>
+  <div class="container">
+    <div class="hero-badge">
+      <span></span>
+      <span data-ar="الكويت · صيف ٢٠٢٦" data-en="Kuwait · Summer 2026">الكويت · صيف ٢٠٢٦</span>
+    </div>
+    <h1 class="hero-title" data-ar="المخيم الصيفي العلمي" data-en="Science Summer Camp">المخيم الصيفي العلمي</h1>
+    <p class="hero-sub" data-ar="٢٠٢٦" data-en="2026">٢٠٢٦</p>
+    <p class="hero-desc" data-ar="انضم إلى رحلة استكشافية علمية مثيرة مع النادي العلمي الكويتي. ورش عمل تفاعلية، خبراء متخصصون، وتجارب لا تُنسى تبني علماء المستقبل." data-en="Join an exciting scientific journey with Kuwait Science Club. Interactive workshops, specialized experts, and unforgettable experiences that build tomorrow's scientists.">انضم إلى رحلة استكشافية علمية مثيرة مع النادي العلمي الكويتي. ورش عمل تفاعلية، خبراء متخصصون، وتجارب لا تُنسى تبني علماء المستقبل.</p>
+    <a href="#schedule" class="hero-cta" data-ar="🚀 استعرض البرنامج" data-en="🚀 Explore the Program">🚀 استعرض البرنامج</a>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num">5</span>
+        <span class="stat-label" data-ar="دورات صيفية" data-en="Summer Rounds">دورات صيفية</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">7+</span>
+        <span class="stat-label" data-ar="ورشة عمل متخصصة" data-en="Specialized Workshops">ورشة عمل متخصصة</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">60</span>
+        <span class="stat-label" data-ar="KD للباقة الواحدة" data-en="KD per Bundle">KD للباقة الواحدة</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">3</span>
+        <span class="stat-label" data-ar="فئات عمرية" data-en="Age Groups">فئات عمرية</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ HOW IT WORKS ═══════════ -->
+<section id="how">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label" data-ar="كيف يعمل المخيم" data-en="How It Works">كيف يعمل المخيم</span>
+      <h2 class="section-title" data-ar="برنامجك في <span>٥ خطوات</span>" data-en="Your Journey in <span>5 Steps</span>">برنامجك في <span>٥ خطوات</span></h2>
+      <div class="gold-line"></div>
+    </div>
+    <div class="steps-grid reveal">
+      <div class="step-card">
+        <span class="step-icon">📅</span>
+        <div class="step-num">١</div>
+        <div class="step-title" data-ar="اختر الدورة" data-en="Choose a Round">اختر الدورة</div>
+        <div class="step-desc" data-ar="٥ دورات متاحة من يونيو حتى أغسطس. كل دورة أسبوعان." data-en="5 rounds available from June to August. Each round is 2 weeks.">٥ دورات متاحة من يونيو حتى أغسطس. كل دورة أسبوعان.</div>
+      </div>
+      <div class="step-card">
+        <span class="step-icon">👦👧</span>
+        <div class="step-num">٢</div>
+        <div class="step-title" data-ar="اختر الفئة" data-en="Select Gender & Age">اختر الفئة</div>
+        <div class="step-desc" data-ar="برامج مستقلة للبنين والبنات مع فئات عمرية ٨-١٠ و١١-١٧ سنة." data-en="Separate programs for boys and girls with age groups 8–10 and 11–17.">برامج مستقلة للبنين والبنات مع فئات عمرية ٨-١٠ و١١-١٧ سنة.</div>
+      </div>
+      <div class="step-card">
+        <span class="step-icon">🔬</span>
+        <div class="step-num">٣</div>
+        <div class="step-title" data-ar="اختر الباقة" data-en="Pick a Bundle">اختر الباقة</div>
+        <div class="step-desc" data-ar="كل باقة تشمل ورشتين متكاملتين في يوم واحد. لا يمكن تقسيم الباقة." data-en="Each bundle includes 2 workshops in one day. Bundles cannot be split.">كل باقة تشمل ورشتين متكاملتين في يوم واحد. لا يمكن تقسيم الباقة.</div>
+      </div>
+      <div class="step-card">
+        <span class="step-icon">⏰</span>
+        <div class="step-num">٤</div>
+        <div class="step-title" data-ar="احضر ٣ أيام أسبوعياً" data-en="Attend 3 Days/Week">احضر ٣ أيام أسبوعياً</div>
+        <div class="step-desc" data-ar="البنون: أحد-ثلاثاء-خميس | البنات: سبت-اثنين-أربعاء" data-en="Boys: Sun·Tue·Thu | Girls: Sat·Mon·Wed">البنون: أحد-ثلاثاء-خميس | البنات: سبت-اثنين-أربعاء</div>
+      </div>
+      <div class="step-card">
+        <span class="step-icon">🏅</span>
+        <div class="step-num">٥</div>
+        <div class="step-title" data-ar="احصل على شهادتك" data-en="Earn Your Certificate">احصل على شهادتك</div>
+        <div class="step-desc" data-ar="جميع المشاركين يحصلون على شهادة رسمية من النادي العلمي الكويتي." data-en="All participants receive an official certificate from Kuwait Science Club.">جميع المشاركين يحصلون على شهادة رسمية من النادي العلمي الكويتي.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ SCHEDULE ═══════════ -->
+<section id="schedule">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label" data-ar="مواعيد الدورات" data-en="Round Dates">مواعيد الدورات</span>
+      <h2 class="section-title" data-ar="الجدول <span>الزمني</span>" data-en="The <span>Schedule</span>">الجدول <span>الزمني</span></h2>
+      <p class="section-desc" data-ar="اختر الدورة المناسبة لجدول عائلتك. كل دورة أسبوعان كاملان بواقع ٣ أيام في الأسبوع." data-en="Choose the round that fits your family's schedule. Each round is 2 full weeks, 3 days per week.">اختر الدورة المناسبة لجدول عائلتك. كل دورة أسبوعان كاملان بواقع ٣ أيام في الأسبوع.</p>
+      <div class="gold-line"></div>
+    </div>
+
+    <div style="display:flex;gap:16px;align-items:center;margin-bottom:36px;flex-wrap:wrap" class="reveal">
+      <div class="gender-tabs">
+        <button class="g-tab active" onclick="showSchedule('girls',this)" data-ar="البنات 👧" data-en="Girls 👧">البنات 👧</button>
+        <button class="g-tab" onclick="showSchedule('boys',this)" data-ar="البنون 👦" data-en="Boys 👦">البنون 👦</button>
+      </div>
+      <div style="font-size:13px;color:var(--text-muted)" data-ar="أيام الأسبوع المخصصة مذكورة في كل بطاقة" data-en="Assigned days shown on each card">أيام الأسبوع المخصصة مذكورة في كل بطاقة</div>
+    </div>
+
+    <div id="sched-girls" class="rounds-grid reveal">
+      <div class="round-card">
+        <div class="round-num" data-ar="الدورة الأولى" data-en="Round 1">الدورة الأولى</div>
+        <div class="round-dates" data-ar="٢٠ يونيو – ٢ يوليو" data-en="June 20 – July 2">٢٠ يونيو – ٢ يوليو</div>
+        <div class="round-days">
+          <span class="day-chip" data-ar="السبت" data-en="Sat">السبت</span>
+          <span class="day-chip" data-ar="الاثنين" data-en="Mon">الاثنين</span>
+          <span class="day-chip" data-ar="الأربعاء" data-en="Wed">الأربعاء</span>
+        </div>
+        <div class="time-range" data-ar="<strong>٥:٠٠م–٨:٠٠م</strong> يومياً" data-en="<strong>5:00–8:00 PM</strong> daily"><strong>٥:٠٠م–٨:٠٠م</strong> يومياً</div>
+      </div>
+      <div class="round-card">
+        <div class="round-num" data-ar="الدورة الثانية" data-en="Round 2">الدورة الثانية</div>
+        <div class="round-dates" data-ar="٤ – ١٦ يوليو" data-en="July 4 – July 16">٤ – ١٦ يوليو</div>
+        <div class="round-days">
+          <span class="day-chip" data-ar="السبت" data-en="Sat">السبت</span>
+          <span class="day-chip" data-ar="الاثنين" data-en="Mon">الاثنين</span>
+          <span class="day-chip" data-ar="الأربعاء" data-en="Wed">الأربعاء</span>
+        </div>
+        <div class="time-range" data-ar="<strong>٥:٠٠م–٨:٠٠م</strong> يومياً" data-en="<strong>5:00–8:00 PM</strong> daily"><strong>٥:٠٠م–٨:٠٠م</strong> يومياً</div>
+      </div>
+      <div class="round-card">
+        <div class="round-num" data-ar="الدورة الثالثة" data-en="Round 3">الدورة الثالثة</div>
+        <div class="round-dates" data-ar="١٨ – ٣٠ يوليو" data-en="July 18 – July 30">١٨ – ٣٠ يوليو</div>
+        <div class="round-days">
+          <span class="day-chip" data-ar="السبت" data-en="Sat">السبت</span>
+          <span class="day-chip" data-ar="الاثنين" data-en="Mon">الاثنين</span>
+          <span class="day-chip" data-ar="الأربعاء" data-en="Wed">الأربعاء</span>
+        </div>
+        <div class="time-range" data-ar="<strong>٥:٠٠م–٨:٠٠م</strong> يومياً" data-en="<strong>5:00–8:00 PM</strong> daily"><strong>٥:٠٠م–٨:٠٠م</strong> يومياً</div>
+      </div>
+      <div class="round-card">
+        <div class="round-num" data-ar="الدورة الرابعة" data-en="Round 4">الدورة الرابعة</div>
+        <div class="round-dates" data-ar="١ – ١٣ أغسطس" data-en="Aug 1 – Aug 13">١ – ١٣ أغسطس</div>
+        <div class="round-days">
+          <span class="day-chip" data-ar="السبت" data-en="Sat">السبت</span>
+          <span class="day-chip" data-ar="الاثنين" data-en="Mon">الاثنين</span>
+          <span class="day-chip" data-ar="الأربعاء" data-en="Wed">الأربعاء</span>
+        </div>
+        <div class="time-range" data-ar="<strong>٥:٠٠م–٨:٠٠م</strong> يومياً" data-en="<strong>5:00–8:00 PM</strong> daily"><strong>٥:٠٠م–٨:٠٠م</strong> يومياً</div>
+      </div>
+      <div class="round-card">
+        <div class="round-num" data-ar="الدورة الخامسة" data-en="Round 5">الدورة الخامسة</div>
+        <div class="round-dates" data-ar="١٥ – ٢٧ أغسطس" data-en="Aug 15 – Aug 27">١٥ – ٢٧ أغسطس</div>
+        <div class="round-days">
+          <span class="day-chip" data-ar="السبت" data-en="Sat">السبت</span>
+          <span class="day-chip" data-ar="الاثنين" data-en="Mon">الاثنين</span>
+          <span class="day-chip" data-ar="الأربعاء" data-en="Wed">الأربعاء</span>
+        </div>
+        <div class="time-range" data-ar="<strong>٥:٠٠م–٨:٠٠م</strong> يومياً" data-en="<strong>5:00–8:00 PM</strong> daily"><strong>٥:٠٠م–٨:٠٠م</strong> يومياً</div>
+      </div>
+    </div>
+
+    <div id="sched-boys" class="rounds-grid reveal hidden">
+      <div class="round-card">
+        <div class="round-num" data-ar="الدورة الأولى" data-en="Round 1">الدورة الأولى</div>
+        <div class="round-dates" data-ar="٢١ يونيو – ٣ يوليو" data-en="June 21 – July 3">٢١ يونيو – ٣ يوليو</div>
+        <div class="round-days">
+          <span class="day-chip" data-ar="الأحد" data-en="Sun">الأحد</span>
+          <span class="day-chip" data-ar="الثلاثاء" data-en="Tue">الثلاثاء</span>
+          <span class="day-chip" data-ar="الخميس" data-en="Thu">الخميس</span>
+        </div>
+        <div class="time-range" data-ar="<strong>٥:٠٠م–٨:٠٠م</strong> يومياً" data-en="<strong>5:00–8:00 PM</strong> daily"><strong>٥:٠٠م–٨:٠٠م</strong> يومياً</div>
+      </div>
+      <div class="round-card">
+        <div class="round-num" data-ar="الدورة الثانية" data-en="Round 2">الدورة الثانية</div>
+        <div class="round-dates" data-ar="٥ – ١٧ يوليو" data-en="July 5 – July 17">٥ – ١٧ يوليو</div>
+        <div class="round-days">
+          <span class="day-chip" data-ar="الأحد" data-en="Sun">الأحد</span>
+          <span class="day-chip" data-ar="الثلاثاء" data-en="Tue">الثلاثاء</span>
+          <span class="day-chip" data-ar="الخميس" data-en="Thu">الخميس</span>
+        </div>
+        <div class="time-range" data-ar="<strong>٥:٠٠م–٨:٠٠م</strong> يومياً" data-en="<strong>5:00–8:00 PM</strong> daily"><strong>٥:٠٠م–٨:٠٠م</strong> يومياً</div>
+      </div>
+      <div class="round-card">
+        <div class="round-num" data-ar="الدورة الثالثة" data-en="Round 3">الدورة الثالثة</div>
+        <div class="round-dates" data-ar="١٩ – ٣١ يوليو" data-en="July 19 – July 31">١٩ – ٣١ يوليو</div>
+        <div class="round-days">
+          <span class="day-chip" data-ar="الأحد" data-en="Sun">الأحد</span>
+          <span class="day-chip" data-ar="الثلاثاء" data-en="Tue">الثلاثاء</span>
+          <span class="day-chip" data-ar="الخميس" data-en="Thu">الخميس</span>
+        </div>
+        <div class="time-range" data-ar="<strong>٥:٠٠م–٨:٠٠م</strong> يومياً" data-en="<strong>5:00–8:00 PM</strong> daily"><strong>٥:٠٠م–٨:٠٠م</strong> يومياً</div>
+      </div>
+      <div class="round-card">
+        <div class="round-num" data-ar="الدورة الرابعة" data-en="Round 4">الدورة الرابعة</div>
+        <div class="round-dates" data-ar="٢ – ١٤ أغسطس" data-en="Aug 2 – Aug 14">٢ – ١٤ أغسطس</div>
+        <div class="round-days">
+          <span class="day-chip" data-ar="الأحد" data-en="Sun">الأحد</span>
+          <span class="day-chip" data-ar="الثلاثاء" data-en="Tue">الثلاثاء</span>
+          <span class="day-chip" data-ar="الخميس" data-en="Thu">الخميس</span>
+        </div>
+        <div class="time-range" data-ar="<strong>٥:٠٠م–٨:٠٠م</strong> يومياً" data-en="<strong>5:00–8:00 PM</strong> daily"><strong>٥:٠٠م–٨:٠٠م</strong> يومياً</div>
+      </div>
+      <div class="round-card">
+        <div class="round-num" data-ar="الدورة الخامسة" data-en="Round 5">الدورة الخامسة</div>
+        <div class="round-dates" data-ar="١٦ – ٢٨ أغسطس" data-en="Aug 16 – Aug 28">١٦ – ٢٨ أغسطس</div>
+        <div class="round-days">
+          <span class="day-chip" data-ar="الأحد" data-en="Sun">الأحد</span>
+          <span class="day-chip" data-ar="الثلاثاء" data-en="Tue">الثلاثاء</span>
+          <span class="day-chip" data-ar="الخميس" data-en="Thu">الخميس</span>
+        </div>
+        <div class="time-range" data-ar="<strong>٥:٠٠م–٨:٠٠م</strong> يومياً" data-en="<strong>5:00–8:00 PM</strong> daily"><strong>٥:٠٠م–٨:٠٠م</strong> يومياً</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ WORKSHOPS ═══════════ -->
+<section id="workshops">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label" data-ar="باقات ورش العمل" data-en="Workshop Bundles">باقات ورش العمل</span>
+      <h2 class="section-title" data-ar="اختر <span>باقتك</span>" data-en="Choose Your <span>Bundle</span>">اختر <span>باقتك</span></h2>
+      <p class="section-desc" data-ar="كل باقة تشمل ورشتين في يوم واحد. الورشة الأولى ٥:٠٠م–٦:١٥م والثانية ٦:٤٥م–٨:٠٠م. لا يمكن تقسيم الباقة." data-en="Each bundle includes 2 workshops on the same day. Workshop 1: 5:00–6:15 PM, Workshop 2: 6:45–8:00 PM. Bundles cannot be split.">كل باقة تشمل ورشتين في يوم واحد. الورشة الأولى ٥:٠٠م–٦:١٥م والثانية ٦:٤٥م–٨:٠٠م. لا يمكن تقسيم الباقة.</p>
+      <div class="gold-line"></div>
+    </div>
+
+    <div class="workshop-controls reveal">
+      <div>
+        <div class="tab-label" data-ar="الجنس" data-en="Gender">الجنس</div>
+        <div class="tab-group">
+          <button class="w-tab active" onclick="switchWorkshops('gender','girls',this)" data-ar="البنات 👧" data-en="Girls 👧">البنات 👧</button>
+          <button class="w-tab" onclick="switchWorkshops('gender','boys',this)" data-ar="البنون 👦" data-en="Boys 👦">البنون 👦</button>
+        </div>
+      </div>
+      <div>
+        <div class="tab-label" data-ar="الفئة العمرية" data-en="Age Group">الفئة العمرية</div>
+        <div class="tab-group">
+          <button class="w-tab active" onclick="switchWorkshops('age','8-10',this)" data-ar="٨–١٠ سنوات" data-en="8–10 Years">٨–١٠ سنوات</button>
+          <button class="w-tab" onclick="switchWorkshops('age','11-17',this)" data-ar="١١–١٧ سنة" data-en="11–17 Years">١١–١٧ سنة</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Girls 8-10 -->
+    <div id="ws-girls-8-10" class="ws-panel active bundles-grid reveal">
+      <div class="bundle-card">
+        <div class="bundle-num" data-ar="الباقة ١" data-en="Bundle 1">الباقة ١</div>
+        <div class="bundle-icon">⚗️</div>
+        <div class="workshop-slot">
+          <div class="slot-time">🕔 5:00 – 6:15 PM</div>
+          <div class="slot-name" data-ar="كيمياء" data-en="Chemistry">كيمياء</div>
+          <div class="slot-name-ar" data-ar="Chemistry" data-en="كيمياء">Chemistry</div>
+        </div>
+        <div class="slot-divider" data-ar="ثم" data-en="then">ثم</div>
+        <div class="workshop-slot">
+          <div class="slot-time">🕕 6:45 – 8:00 PM</div>
+          <div class="slot-name" data-ar="علم الفلك" data-en="Astronomy">علم الفلك</div>
+          <div class="slot-name-ar" data-ar="Astronomy" data-en="علم الفلك">Astronomy</div>
+        </div>
+      </div>
+      <div class="bundle-card">
+        <div class="bundle-num" data-ar="الباقة ٢" data-en="Bundle 2">الباقة ٢</div>
+        <div class="bundle-icon">🌿</div>
+        <div class="workshop-slot">
+          <div class="slot-time">🕔 5:00 – 6:15 PM</div>
+          <div class="slot-name" data-ar="أحياء صحفية" data-en="Journaling Biology">أحياء صحفية</div>
+          <div class="slot-name-ar" data-ar="Journaling Biology" data-en="أحياء صحفية">Journaling Biology</div>
+        </div>
+        <div class="slot-divider" data-ar="ثم" data-en="then">ثم</div>
+        <div class="workshop-slot">
+          <div class="slot-time">🕕 6:45 – 8:00 PM</div>
+          <div class="slot-name" data-ar="الزراعة" data-en="Planting">الزراعة</div>
+          <div class="slot-name-ar" data-ar="Planting" data-en="الزراعة">Planting</div>
+        </div>
+      </div>
+      <div class="bundle-card">
+        <div class="bundle-num" data-ar="الباقة ٣" data-en="Bundle 3">الباقة ٣</div>
+        <div class="bundle-icon">🤖</div>
+        <div class="workshop-slot">
+          <div class="slot-time">🕔 5:00 – 6:15 PM</div>
+          <div class="slot-name" data-ar="روبوتيك" data-en="Robotics">روبوتيك</div>
+          <div class="slot-name-ar" data-ar="Robotics" data-en="روبوتيك">Robotics</div>
+        </div>
+        <div class="slot-divider" data-ar="ثم" data-en="then">ثم</div>
+        <div class="workshop-slot">
+          <div class="slot-time">🕕 6:45 – 8:00 PM</div>
+          <div class="slot-name" data-ar="تصوير فوتوغرافي" data-en="Photography">تصوير فوتوغرافي</div>
+          <div class="slot-name-ar" data-ar="Photography" data-en="تصوير فوتوغرافي">Photography</div>
+        </div>
+      </div>
+      <div class="bundle-card">
+        <div class="bundle-num" data-ar="الباقة ٤" data-en="Bundle 4">الباقة ٤</div>
+        <div class="bundle-icon">✈️</div>
+        <div class="workshop-slot">
+          <div class="slot-time">🕔 5:00 – 6:15 PM</div>
+          <div class="slot-name" data-ar="الطيران" data-en="Flight Aviation">الطيران</div>
+          <div class="slot-name-ar" data-ar="Flight Aviation" data-en="الطيران">Flight Aviation</div>
+        </div>
+        <div class="slot-divider" data-ar="ثم" data-en="then">ثم</div>
+        <div class="workshop-slot">
+          <div class="slot-time">🕕 6:45 – 8:00 PM</div>
+          <div class="slot-name" data-ar="طباعة ثلاثية الأبعاد" data-en="3D Printing">طباعة ثلاثية الأبعاد</div>
+          <div class="slot-name-ar" data-ar="3D Printing" data-en="طباعة ثلاثية الأبعاد">3D Printing</div>
+        </div>
+      </div>
+      <div class="bundle-card">
+        <div class="bundle-num" data-ar="الباقة ٥" data-en="Bundle 5">الباقة ٥</div>
+        <div class="bundle-icon">💡</div>
+        <div class="workshop-slot">
+          <div class="slot-time">🕔 5:00 – 6:15 PM</div>
+          <div class="slot-name" data-ar="إلكترونيات" data-en="Electronics">إلكترونيات</div>
+          <div class="slot-name-ar" data-ar="Electronics" data-en="إلكترونيات">Electronics</div>
+        </div>
+        <div class="slot-divider" data-ar="ثم" data-en="then">ثم</div>
+        <div class="workshop-slot">
+          <div class="slot-time">🕕 6:45 – 8:00 PM</div>
+          <div class="slot-name" data-ar="تصميم فني" data-en="Art Design">تصميم فني</div>
+          <div class="slot-name-ar" data-ar="Art Design" data-en="تصميم فني">Art Design</div>
+        </div>
+      </div>
+      <div class="bundle-card">
+        <div class="bundle-num" data-ar="الباقة ٦" data-en="Bundle 6">الباقة ٦</div>
+        <div class="bundle-icon">🎨</div>
+        <div class="workshop-slot">
+          <div class="slot-time">🕔 5:00 – 6:15 PM</div>
+          <div class="slot-name" data-ar="تصميم UV إبداعي" data-en="UV Creative Design">تصميم UV إبداعي</div>
+          <div class="slot-name-ar" data-ar="UV Creative Design" data-en="تصميم UV إبداعي">UV Creative Design</div>
+        </div>
+        <div class="slot-divider" data-ar="ثم" data-en="then">ثم</div>
+        <div class="workshop-slot">
+          <div class="slot-time">🕕 6:45 – 8:00 PM</div>
+          <div class="slot-name" data-ar="تصميم النماذج" data-en="Modeling Design">تصميم النماذج</div>
+          <div class="slot-name-ar" data-ar="Modeling Design" data-en="تصميم النماذج">Modeling Design</div>
+        </div>
+      </div>
+      <div class="bundle-card">
+        <div class="bundle-num" data-ar="الباقة ٧" data-en="Bundle 7">الباقة ٧</div>
+        <div class="bundle-icon">🚗</div>
+        <div class="workshop-slot">
+          <div class="slot-time">🕔 5:00 – 6:15 PM</div>
+          <div class="slot-name" data-ar="سيارات الطيران" data-en="Car Aviation">سيارات الطيران</div>
+          <div class="slot-name-ar" data-ar="Car Aviation" data-en="سيارات الطيران">Car Aviation</div>
+        </div>
+        <div class="slot-divider" data-ar="ثم" data-en="then">ثم</div>
+        <div class="workshop-slot">
+          <div class="slot-time">🕕 6:45 – 8:00 PM</div>
+          <div class="slot-name" data-ar="نموذج ثلاثي كهربائي" data-en="Electric 3D Model">نموذج ثلاثي كهربائي</div>
+          <div class="slot-name-ar" data-ar="Electric 3D Model" data-en="نموذج ثلاثي كهربائي">Electric 3D Model</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Girls 11-17 (reversed timing) -->
+    <div id="ws-girls-11-17" class="ws-panel bundles-grid reveal">
+      <div class="bundle-card">
+        <div class="bundle-num" data-ar="الباقة ١" data-en="Bundle 1">الباقة ١</div>
+        <div class="bundle-icon">⚗️</div>
+        <div class="workshop-slot">
+          <div class="slot-time">🕔 5:00 – 6:15 PM</div>
+          <div class="slot-name" data-ar="علم الفلك" data-en="Astronomy">علم الفلك</div>
+          <div class="slot-name-ar" data-ar="Astronomy" data-en="علم الفلك">Astronomy</div>
+        </div>
+        <div class="slot-divider" data-ar="ثم" data-en="then">ثم</div>
+        <div class="workshop-slot">
+          <div class="slot-time">🕕 6:45 – 8:00 PM</div>
+          <div class="slot-name" data-ar="كيمياء" data-en="Chemistry">كيمياء</div>
+          <div class="slot-name-ar" data-ar="Chemistry" data-en="كيمياء">Chemistry</div>
+        </div>
+      </div>
+      <div class="bundle-card">
+        <div class="bundle-num" data-ar="الباقة ٢" data-en="Bundle 2">الباقة ٢</div>
+        <div class="bundle-icon">🌿</div>
+        <div class="workshop-slot">
+          <div class="slot-time">🕔 5:00 – 6:15 PM</div>
+          <div class="slot-name" data-ar="الزراعة" data-en="Planting">الزراعة</div>
+          <div class="slot-name-ar" data-ar="Planting" data-en="الزراعة">Planting</div>
+        </div>
+        <div class="slot-divider" data-ar="ثم" data-en="then">ثم</div>
+        <div class="workshop-slot">
+          <div class="slot-time">🕕 6:45 – 8:00 PM</div>
+          <div class="slot-name" data-ar="أحياء صحفية" data-en="Journaling Biology">أحياء صحفية</div>
+          <div class="slot-name-ar" data-ar="Journaling Biology" data-en="أحياء صحفية">Journaling Biology</div>
+        </div>
+      </div>
+      <div class="bundle-card">
+        <div class="bundle-num" data-ar="الباقة ٣" data-en="Bundle 3">الباقة ٣</div>
+        <div class="bundle-icon">🤖</div>
+        <div class="workshop-slot">
+          <div class="slot-time">🕔 5:00 – 6:15 PM</div>
+          <div class="slot-name" data-ar="تصوير فوتوغرافي" data-en="Photography">تصوير فوتوغرافي</div>
+          <div class="slot-name-ar" data-ar="Photography" data-en="تصوير فوتوغرافي">Photography</div>
+        </div>
+        <div class="slot-divider" data-ar="ثم" data-en="then">ثم</div>
+        <div class="workshop-slot">
+          <div class="slot-time">🕕 6:45 – 8:00 PM</div>
+          <div class="slot-name" data-ar="روبوتيك" data-en="Robotics">روبوتيك</div>
+          <div class="slot-name-ar" data-ar="Robotics" data-en="روبوتيك">Robotics</div>
+        </div>
+      </div>
+      <div class="bundle-card">
+        <div class="bundle-num" data-ar="الباقة ٤" data-en="Bundle 4">الباقة ٤</div>
+        <div class="bundle-icon">✈️</div>
+        <div class="workshop-slot">
+          <div class="slot-time">🕔 5:00 – 6:15 PM</div>
+          <div class="slot-name" data-ar="طباعة ثلاثية الأبعاد" data-en="3D Printing">طباعة ثلاثية الأبعاد</div>
+          <div class="slot-name-ar" data-ar="3D Printing" data-en="طباعة ثلاثية الأبعاد">3D Printing</div>
+        </div>
+        <div class="slot-divider" data-ar="ثم" data-en="then">ثم</div>
+        <div class="workshop-slot">
+          <div class="slot-time">🕕 6:45 – 8:00 PM</div>
+          <div class="slot-name" data-ar="الطيران" data-en="Flight Aviation">الطيران</div>
+          <div class="slot-name-ar" data-ar="Flight Aviation" data-en="الطيران">Flight Aviation</div>
+        </div>
+      </div>
+      <div class="bundle-card">
+        <div class="bundle-num" data-ar="الباقة ٥" data-en="Bundle 5">الباقة ٥</div>
+        <div class="bundle-icon">💡</div>
+        <div class="workshop-slot">
+          <div class="slot-time">🕔 5:00 – 6:15 PM</div>
+          <div class="slot-name" data-ar="تصميم فني" data-en="Art Design">تصميم فني</div>
+          <div class="slot-name-ar" data-ar="Art Design" data-en="تصميم فني">Art Design</div>
+        </div>
+        <div class="slot-divider" data-ar="ثم" data-en="then">ثم</div>
+        <div class="workshop-slot">
+          <div class="slot-time">🕕 6:45 – 8:00 PM</div>
+          <div class="slot-name" data-ar="إلكترونيات" data-en="Electronics">إلكترونيات</div>
+          <div class="slot-name-ar" data-ar="Electronics" data-en="إلكترونيات">Electronics</div>
+        </div>
+      </div>
+      <div class="bundle-card">
+        <div class="bundle-num" data-ar="الباقة ٦" data-en="Bundle 6">الباقة ٦</div>
+        <div class="bundle-icon">🎨</div>
+        <div class="workshop-slot">
+          <div class="slot-time">🕔 5:00 – 6:15 PM</div>
+          <div class="slot-name" data-ar="تصميم النماذج" data-en="Modeling Design">تصميم النماذج</div>
+          <div class="slot-name-ar" data-ar="Modeling Design" data-en="تصميم النماذج">Modeling Design</div>
+        </div>
+        <div class="slot-divider" data-ar="ثم" data-en="then">ثم</div>
+        <div class="workshop-slot">
+          <div class="slot-time">🕕 6:45 – 8:00 PM</div>
+          <div class="slot-name" data-ar="تصميم UV إبداعي" data-en="UV Creative Design">تصميم UV إبداعي</div>
+          <div class="slot-name-ar" data-ar="UV Creative Design" data-en="تصميم UV إبداعي">UV Creative Design</div>
+        </div>
+      </div>
+      <div class="bundle-card">
+        <div class="bundle-num" data-ar="الباقة ٧" data-en="Bundle 7">الباقة ٧</div>
+        <div class="bundle-icon">🚗</div>
+        <div class="workshop-slot">
+          <div class="slot-time">🕔 5:00 – 6:15 PM</div>
+          <div class="slot-name" data-ar="نموذج ثلاثي كهربائي" data-en="Electric 3D Model">نموذج ثلاثي كهربائي</div>
+          <div class="slot-name-ar" data-ar="Electric 3D Model" data-en="نموذج ثلاثي كهربائي">Electric 3D Model</div>
+        </div>
+        <div class="slot-divider" data-ar="ثم" data-en="then">ثم</div>
+        <div class="workshop-slot">
+          <div class="slot-time">🕕 6:45 – 8:00 PM</div>
+          <div class="slot-name" data-ar="سيارات الطيران" data-en="Car Aviation">سيارات الطيران</div>
+          <div class="slot-name-ar" data-ar="Car Aviation" data-en="سيارات الطيران">Car Aviation</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Boys 8-10 -->
+    <div id="ws-boys-8-10" class="ws-panel bundles-grid reveal">
+      <div class="bundle-card">
+        <div class="bundle-num" data-ar="الباقة ١" data-en="Bundle 1">الباقة ١</div>
+        <div class="bundle-icon">⚗️</div>
+        <div class="workshop-slot">
+          <div class="slot-time">🕔 5:00 – 6:15 PM</div>
+          <div class="slot-name" data-ar="كيمياء" data-en="Chemistry">كيمياء</div>
+          <div class="slot-name-ar" data-ar="Chemistry" data-en="كيمياء">Chemistry</div>
+        </div>
+        <div class="slot-divider" data-ar="ثم" data-en="then">ثم</div>
+        <div class="workshop-slot">
+          <div class="slot-time">🕕 6:45 – 8:00 PM</div>
+          <div class="slot-name" data-ar="علم الفلك" data-en="Astronomy">علم الفلك</div>
+          <div class="slot-name-ar" data-ar="Astronomy" data-en="علم الفلك">Astronomy</div>
+        </div>
+      </div>
+      <div class="bundle-card">
+        <div class="bundle-num" data-ar="الباقة ٢" data-en="Bundle 2">الباقة ٢</div>
+        <div class="bundle-icon">🌿</div>
+        <div class="workshop-slot">
+          <div class="slot-time">🕔 5:00 – 6:15 PM</div>
+          <div class="slot-name" data-ar="أحياء صحفية" data-en="Journaling Biology">أحياء صحفية</div>
+          <div class="slot-name-ar" data-ar="Journaling Biology" data-en="أحياء صحفية">Journaling Biology</div>
+        </div>
+        <div class="slot-divider" data-ar="ثم" data-en="then">ثم</div>
+        <div class="workshop-slot">
+          <div class="slot-time">🕕 6:45 – 8:00 PM</div>
+          <div class="slot-name" data-ar="الزراعة" data-en="Planting">الزراعة</div>
+          <div class="slot-name-ar" data-ar="Planting" data-en="الزراعة">Planting</div>
+        </div>
+      </div>
+      <div class="bundle-card">
+        <div class="bundle-num" data-ar="الباقة ٣" data-en="Bundle 3">الباقة ٣</div>
+        <div class="bundle-icon">🤖</div>
+        <div class="workshop-slot">
+          <div class="slot-time">🕔 5:00 – 6:15 PM</div>
+          <div class="slot-name" data-ar="روبوتيك" data-en="Robotics">روبوتيك</div>
+          <div class="slot-name-ar" data-ar="Robotics" data-en="روبوتيك">Robotics</div>
+        </div>
+        <div class="slot-divider" data-ar="ثم" data-en="then">ثم</div>
+        <div class="workshop-slot">
+          <div class="slot-time">🕕 6:45 – 8:00 PM</div>
+          <div class="slot-name" data-ar="تصوير فوتوغرافي" data-en="Photography">تصوير فوتوغرافي</div>
+          <div class="slot-name-ar" data-ar="Photography" data-en="تصوير فوتوغرافي">Photography</div>
+        </div>
+      </div>
+      <div class="bundle-card">
+        <div class="bundle-num" data-ar="الباقة ٤" data-en="Bundle 4">الباقة ٤</div>
+        <div class="bundle-icon">✈️</div>
+        <div class="workshop-slot">
+          <div class="slot-time">🕔 5:00 – 6:15 PM</div>
+          <div class="slot-name" data-ar="الطيران" data-en="Flight Aviation">الطيران</div>
+          <div class="slot-name-ar" data-ar="Flight Aviation" data-en="الطيران">Flight Aviation</div>
+        </div>
+        <div class="slot-divider" data-ar="ثم" data-en="then">ثم</div>
+        <div class="workshop-slot">
+          <div class="slot-time">🕕 6:45 – 8:00 PM</div>
+          <div class="slot-name" data-ar="طباعة ثلاثية الأبعاد" data-en="3D Printing">طباعة ثلاثية الأبعاد</div>
+          <div class="slot-name-ar" data-ar="3D Printing" data-en="طباعة ثلاثية الأبعاد">3D Printing</div>
+        </div>
+      </div>
+      <div class="bundle-card">
+        <div class="bundle-num" data-ar="الباقة ٥" data-en="Bundle 5">الباقة ٥</div>
+        <div class="bundle-icon">⚙️</div>
+        <div class="workshop-slot">
+          <div class="slot-time">🕔 5:00 – 6:15 PM</div>
+          <div class="slot-name" data-ar="إلكترونيات" data-en="Electronics">إلكترونيات</div>
+          <div class="slot-name-ar" data-ar="Electronics" data-en="إلكترونيات">Electronics</div>
+        </div>
+        <div class="slot-divider" data-ar="ثم" data-en="then">ثم</div>
+        <div class="workshop-slot">
+          <div class="slot-time">🕕 6:45 – 8:00 PM</div>
+          <div class="slot-name" data-ar="هندسة ميكانيكية" data-en="Mechanical Engineering">هندسة ميكانيكية</div>
+          <div class="slot-name-ar" data-ar="Mechanical Engineering" data-en="هندسة ميكانيكية">Mechanical Engineering</div>
+        </div>
+      </div>
+      <div class="bundle-card">
+        <div class="bundle-num" data-ar="الباقة ٦" data-en="Bundle 6">الباقة ٦</div>
+        <div class="bundle-icon">🎨</div>
+        <div class="workshop-slot">
+          <div class="slot-time">🕔 5:00 – 6:15 PM</div>
+          <div class="slot-name" data-ar="تصميم UV إبداعي" data-en="UV Creative Design">تصميم UV إبداعي</div>
+          <div class="slot-name-ar" data-ar="UV Creative Design" data-en="تصميم UV إبداعي">UV Creative Design</div>
+        </div>
+        <div class="slot-divider" data-ar="ثم" data-en="then">ثم</div>
+        <div class="workshop-slot">
+          <div class="slot-time">🕕 6:45 – 8:00 PM</div>
+          <div class="slot-name" data-ar="تصميم النماذج" data-en="Modeling Design">تصميم النماذج</div>
+          <div class="slot-name-ar" data-ar="Modeling Design" data-en="تصميم النماذج">Modeling Design</div>
+        </div>
+      </div>
+      <div class="bundle-card">
+        <div class="bundle-num" data-ar="الباقة ٧" data-en="Bundle 7">الباقة ٧</div>
+        <div class="bundle-icon">🚗</div>
+        <div class="workshop-slot">
+          <div class="slot-time">🕔 5:00 – 6:15 PM</div>
+          <div class="slot-name" data-ar="سيارات الطيران" data-en="Car Aviation">سيارات الطيران</div>
+          <div class="slot-name-ar" data-ar="Car Aviation" data-en="سيارات الطيران">Car Aviation</div>
+        </div>
+        <div class="slot-divider" data-ar="ثم" data-en="then">ثم</div>
+        <div class="workshop-slot">
+          <div class="slot-time">🕕 6:45 – 8:00 PM</div>
+          <div class="slot-name" data-ar="نموذج ثلاثي كهربائي" data-en="Electric 3D Model">نموذج ثلاثي كهربائي</div>
+          <div class="slot-name-ar" data-ar="Electric 3D Model" data-en="نموذج ثلاثي كهربائي">Electric 3D Model</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Boys 11-17 (reversed) -->
+    <div id="ws-boys-11-17" class="ws-panel bundles-grid reveal">
+      <div class="bundle-card">
+        <div class="bundle-num" data-ar="الباقة ١" data-en="Bundle 1">الباقة ١</div>
+        <div class="bundle-icon">⚗️</div>
+        <div class="workshop-slot">
+          <div class="slot-time">🕔 5:00 – 6:15 PM</div>
+          <div class="slot-name" data-ar="علم الفلك" data-en="Astronomy">علم الفلك</div>
+          <div class="slot-name-ar" data-ar="Astronomy" data-en="علم الفلك">Astronomy</div>
+        </div>
+        <div class="slot-divider" data-ar="ثم" data-en="then">ثم</div>
+        <div class="workshop-slot">
+          <div class="slot-time">🕕 6:45 – 8:00 PM</div>
+          <div class="slot-name" data-ar="كيمياء" data-en="Chemistry">كيمياء</div>
+          <div class="slot-name-ar" data-ar="Chemistry" data-en="كيمياء">Chemistry</div>
+        </div>
+      </div>
+      <div class="bundle-card">
+        <div class="bundle-num" data-ar="الباقة ٢" data-en="Bundle 2">الباقة ٢</div>
+        <div class="bundle-icon">🌿</div>
+        <div class="workshop-slot">
+          <div class="slot-time">🕔 5:00 – 6:15 PM</div>
+          <div class="slot-name" data-ar="الزراعة" data-en="Planting">الزراعة</div>
+          <div class="slot-name-ar" data-ar="Planting" data-en="الزراعة">Planting</div>
+        </div>
+        <div class="slot-divider" data-ar="ثم" data-en="then">ثم</div>
+        <div class="workshop-slot">
+          <div class="slot-time">🕕 6:45 – 8:00 PM</div>
+          <div class="slot-name" data-ar="أحياء صحفية" data-en="Journaling Biology">أحياء صحفية</div>
+          <div class="slot-name-ar" data-ar="Journaling Biology" data-en="أحياء صحفية">Journaling Biology</div>
+        </div>
+      </div>
+      <div class="bundle-card">
+        <div class="bundle-num" data-ar="الباقة ٣" data-en="Bundle 3">الباقة ٣</div>
+        <div class="bundle-icon">🤖</div>
+        <div class="workshop-slot">
+          <div class="slot-time">🕔 5:00 – 6:15 PM</div>
+          <div class="slot-name" data-ar="تصوير فوتوغرافي" data-en="Photography">تصوير فوتوغرافي</div>
+          <div class="slot-name-ar" data-ar="Photography" data-en="تصوير فوتوغرافي">Photography</div>
+        </div>
+        <div class="slot-divider" data-ar="ثم" data-en="then">ثم</div>
+        <div class="workshop-slot">
+          <div class="slot-time">🕕 6:45 – 8:00 PM</div>
+          <div class="slot-name" data-ar="روبوتيك" data-en="Robotics">روبوتيك</div>
+          <div class="slot-name-ar" data-ar="Robotics" data-en="روبوتيك">Robotics</div>
+        </div>
+      </div>
+      <div class="bundle-card">
+        <div class="bundle-num" data-ar="الباقة ٤" data-en="Bundle 4">الباقة ٤</div>
+        <div class="bundle-icon">✈️</div>
+        <div class="workshop-slot">
+          <div class="slot-time">🕔 5:00 – 6:15 PM</div>
+          <div class="slot-name" data-ar="طباعة ثلاثية الأبعاد" data-en="3D Printing">طباعة ثلاثية الأبعاد</div>
+          <div class="slot-name-ar" data-ar="3D Printing" data-en="طباعة ثلاثية الأبعاد">3D Printing</div>
+        </div>
+        <div class="slot-divider" data-ar="ثم" data-en="then">ثم</div>
+        <div class="workshop-slot">
+          <div class="slot-time">🕕 6:45 – 8:00 PM</div>
+          <div class="slot-name" data-ar="الطيران" data-en="Flight Aviation">الطيران</div>
+          <div class="slot-name-ar" data-ar="Flight Aviation" data-en="الطيران">Flight Aviation</div>
+        </div>
+      </div>
+      <div class="bundle-card">
+        <div class="bundle-num" data-ar="الباقة ٥" data-en="Bundle 5">الباقة ٥</div>
+        <div class="bundle-icon">⚙️</div>
+        <div class="workshop-slot">
+          <div class="slot-time">🕔 5:00 – 6:15 PM</div>
+          <div class="slot-name" data-ar="هندسة ميكانيكية" data-en="Mechanical Engineering">هندسة ميكانيكية</div>
+          <div class="slot-name-ar" data-ar="Mechanical Engineering" data-en="هندسة ميكانيكية">Mechanical Engineering</div>
+        </div>
+        <div class="slot-divider" data-ar="ثم" data-en="then">ثم</div>
+        <div class="workshop-slot">
+          <div class="slot-time">🕕 6:45 – 8:00 PM</div>
+          <div class="slot-name" data-ar="إلكترونيات" data-en="Electronics">إلكترونيات</div>
+          <div class="slot-name-ar" data-ar="Electronics" data-en="إلكترونيات">Electronics</div>
+        </div>
+      </div>
+      <div class="bundle-card">
+        <div class="bundle-num" data-ar="الباقة ٦" data-en="Bundle 6">الباقة ٦</div>
+        <div class="bundle-icon">🎨</div>
+        <div class="workshop-slot">
+          <div class="slot-time">🕔 5:00 – 6:15 PM</div>
+          <div class="slot-name" data-ar="تصميم النماذج" data-en="Modeling Design">تصميم النماذج</div>
+          <div class="slot-name-ar" data-ar="Modeling Design" data-en="تصميم النماذج">Modeling Design</div>
+        </div>
+        <div class="slot-divider" data-ar="ثم" data-en="then">ثم</div>
+        <div class="workshop-slot">
+          <div class="slot-time">🕕 6:45 – 8:00 PM</div>
+          <div class="slot-name" data-ar="تصميم UV إبداعي" data-en="UV Creative Design">تصميم UV إبداعي</div>
+          <div class="slot-name-ar" data-ar="UV Creative Design" data-en="تصميم UV إبداعي">UV Creative Design</div>
+        </div>
+      </div>
+      <div class="bundle-card">
+        <div class="bundle-num" data-ar="الباقة ٧" data-en="Bundle 7">الباقة ٧</div>
+        <div class="bundle-icon">🚗</div>
+        <div class="workshop-slot">
+          <div class="slot-time">🕔 5:00 – 6:15 PM</div>
+          <div class="slot-name" data-ar="نموذج ثلاثي كهربائي" data-en="Electric 3D Model">نموذج ثلاثي كهربائي</div>
+          <div class="slot-name-ar" data-ar="Electric 3D Model" data-en="نموذج ثلاثي كهربائي">Electric 3D Model</div>
+        </div>
+        <div class="slot-divider" data-ar="ثم" data-en="then">ثم</div>
+        <div class="workshop-slot">
+          <div class="slot-time">🕕 6:45 – 8:00 PM</div>
+          <div class="slot-name" data-ar="سيارات الطيران" data-en="Car Aviation">سيارات الطيران</div>
+          <div class="slot-name-ar" data-ar="Car Aviation" data-en="سيارات الطيران">Car Aviation</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ TODDLER ═══════════ -->
+<section id="toddler" style="padding:100px 0;background:linear-gradient(180deg,transparent,rgba(22,44,84,0.2) 50%,transparent)">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label" data-ar="برنامج الأطفال الصغار" data-en="Toddler Program">برنامج الأطفال الصغار</span>
+      <h2 class="section-title" data-ar="علماء <span>المستقبل</span> ٤–٧ سنوات" data-en="Future <span>Scientists</span> Ages 4–7">علماء <span>المستقبل</span> ٤–٧ سنوات</h2>
+      <p class="section-desc" data-ar="برنامج مخصص للأطفال الصغار يجمع المرح والاكتشاف العلمي في بيئة آمنة وإبداعية." data-en="A dedicated program for young children combining fun and scientific discovery in a safe, creative environment.">برنامج مخصص للأطفال الصغار يجمع المرح والاكتشاف العلمي في بيئة آمنة وإبداعية.</p>
+      <div class="gold-line"></div>
+    </div>
+    <div class="toddler-grid reveal">
+      <div class="toddler-card">
+        <div class="toddler-age" data-ar="٤ – ٧ سنوات | الخيار أ" data-en="Ages 4–7 | Option A">٤ – ٧ سنوات | الخيار أ</div>
+        <div class="toddler-title" data-ar="ورشة أ" data-en="Workshop A">ورشة أ</div>
+        <div class="toddler-title-ar" data-ar="Workshop A" data-en="ورشة أ">Workshop A</div>
+        <div class="workshop-option">
+          <div class="option-label" data-ar="الأيام" data-en="Days">الأيام</div>
+          <div class="option-days" data-ar="السبت · الاثنين · الأربعاء" data-en="Saturday · Monday · Wednesday">السبت · الاثنين · الأربعاء</div>
+          <div class="option-time" data-ar="⏰ ٥:٠٠م – ٨:٠٠م" data-en="⏰ 5:00 PM – 8:00 PM">⏰ ٥:٠٠م – ٨:٠٠م</div>
+        </div>
+        <div class="workshop-option">
+          <div class="option-label" data-ar="المواد الدراسية" data-en="Subjects">المواد الدراسية</div>
+          <div class="option-subjects" data-ar="🧪 علوم مرحة · 🌱 أحياء الأطفال · 🔭 علوم بصرية للأطفال" data-en="🧪 Fun Science · 🌱 Kids Biology · 🔭 Kids Visual Science">🧪 علوم مرحة · 🌱 أحياء الأطفال · 🔭 علوم بصرية للأطفال</div>
+        </div>
+      </div>
+      <div class="toddler-card">
+        <div class="toddler-age" data-ar="٤ – ٧ سنوات | الخيار ب" data-en="Ages 4–7 | Option B">٤ – ٧ سنوات | الخيار ب</div>
+        <div class="toddler-title" data-ar="ورشة ب" data-en="Workshop B">ورشة ب</div>
+        <div class="toddler-title-ar" data-ar="Workshop B" data-en="ورشة ب">Workshop B</div>
+        <div class="workshop-option">
+          <div class="option-label" data-ar="الأيام" data-en="Days">الأيام</div>
+          <div class="option-days" data-ar="الأحد · الثلاثاء · الخميس" data-en="Sunday · Tuesday · Thursday">الأحد · الثلاثاء · الخميس</div>
+          <div class="option-time" data-ar="⏰ ٥:٠٠م – ٨:٠٠م" data-en="⏰ 5:00 PM – 8:00 PM">⏰ ٥:٠٠م – ٨:٠٠م</div>
+        </div>
+        <div class="workshop-option">
+          <div class="option-label" data-ar="المواد الدراسية" data-en="Subjects">المواد الدراسية</div>
+          <div class="option-subjects" data-ar="🧪 علوم مرحة · 🌱 أحياء الأطفال · 🔭 علوم بصرية للأطفال" data-en="🧪 Fun Science · 🌱 Kids Biology · 🔭 Kids Visual Science">🧪 علوم مرحة · 🌱 أحياء الأطفال · 🔭 علوم بصرية للأطفال</div>
+        </div>
+      </div>
+      <div class="toddler-card" style="background:linear-gradient(135deg,rgba(22,44,84,0.8),rgba(13,31,60,0.9));border-color:rgba(91,158,244,0.3)">
+        <div class="toddler-age" style="background:linear-gradient(135deg,var(--blue-accent),var(--blue-glow))" data-ar="خيار مرن" data-en="Flexible Option">خيار مرن</div>
+        <div class="toddler-title" data-ar="يمكن الاشتراك في كلا الخيارين" data-en="Can Enroll in Both">يمكن الاشتراك في كلا الخيارين</div>
+        <div class="toddler-title-ar" style="margin-bottom:24px" data-ar="الخيار أ + الخيار ب" data-en="Option A + Option B">الخيار أ + الخيار ب</div>
+        <p style="font-size:14px;color:var(--text-muted);line-height:1.8" data-ar="بإمكان الوالدين اختيار الخيار أ أو ب أو كليهما معاً لتجربة أوسع وأشمل." data-en="Parents can choose Option A, Option B, or both for a wider and more enriching experience.">بإمكان الوالدين اختيار الخيار أ أو ب أو كليهما معاً لتجربة أوسع وأشمل.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ SWIMMING ═══════════ -->
+<section id="swimming">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label" data-ar="برنامج خاص" data-en="Special Program">برنامج خاص</span>
+      <h2 class="section-title" data-ar="الغوص <span>والسباحة</span>" data-en="Diving <span>& Swimming</span>">الغوص <span>والسباحة</span></h2>
+      <div class="gold-line"></div>
+    </div>
+    <div class="swim-wrapper reveal">
+      <div class="swim-info">
+        <div class="badge">🤿 PADI Certified</div>
+        <div class="swim-title" data-ar="الغوص مع شهادة PADI الدولية" data-en="Diving with International PADI Certificate">الغوص مع شهادة PADI الدولية</div>
+        <div class="swim-desc" data-ar="برنامج الغوص والسباحة للبنين فقط يمنح الطلاب شهادة PADI المعترف بها دولياً في الغوص. يبدأ من مرحلة المبتدئين حتى الاحتراف." data-en="Boys-only diving and swimming program grants students an internationally recognized PADI diving certificate. From beginner to professional level.">برنامج الغوص والسباحة للبنين فقط يمنح الطلاب شهادة PADI المعترف بها دولياً في الغوص. يبدأ من مرحلة المبتدئين حتى الاحتراف.</div>
+        <div class="padi-badge">🏊 PADI Certificate Included</div>
+      </div>
+      <div class="swim-slots">
+        <div class="swim-slot">
+          <div class="swim-slot-icon">🧒</div>
+          <div>
+            <div class="swim-age" data-ar="الفئة العمرية ٨–١٠ سنوات" data-en="Age Group 8–10 Years">الفئة العمرية ٨–١٠ سنوات</div>
+            <div class="swim-time-text">5:00 PM – 6:15 PM</div>
+            <div class="swim-days" data-ar="الأحد · الثلاثاء · الخميس" data-en="Sunday · Tuesday · Thursday">الأحد · الثلاثاء · الخميس</div>
+          </div>
+        </div>
+        <div class="swim-slot">
+          <div class="swim-slot-icon">🧑</div>
+          <div>
+            <div class="swim-age" data-ar="الفئة العمرية ١١–١٧ سنة" data-en="Age Group 11–17 Years">الفئة العمرية ١١–١٧ سنة</div>
+            <div class="swim-time-text">6:15 PM – 7:30 PM</div>
+            <div class="swim-days" data-ar="الأحد · الثلاثاء · الخميس" data-en="Sunday · Tuesday · Thursday">الأحد · الثلاثاء · الخميس</div>
+          </div>
+        </div>
+        <div style="background:rgba(201,150,42,0.08);border:1px solid var(--border);border-radius:10px;padding:14px 18px;font-size:13px;color:var(--text-muted)">
+          ⚠️ <span data-ar="برنامج الغوص متاح للبنين فقط" data-en="Diving program is for boys only">برنامج الغوص متاح للبنين فقط</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ PRICING ═══════════ -->
+<section id="pricing">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label" data-ar="التسعير" data-en="Pricing">التسعير</span>
+      <h2 class="section-title" data-ar="سعر <span>واضح وشامل</span>" data-en="Clear & <span>Inclusive Pricing</span>">سعر <span>واضح وشامل</span></h2>
+      <div class="gold-line"></div>
+    </div>
+    <div class="pricing-card reveal">
+      <div class="price-label" data-ar="سعر الباقة الواحدة (أسبوعان)" data-en="Price per Bundle (2 Weeks)">سعر الباقة الواحدة (أسبوعان)</div>
+      <div style="display:flex;align-items:baseline;justify-content:center;gap:6px;margin:12px 0">
+        <span class="price-amount">60</span>
+        <span class="price-currency">KD</span>
+      </div>
+      <div class="price-desc" data-ar="شامل ورشتين كاملتين في كل دورة مدتها أسبوعان — ٣ أيام أسبوعياً." data-en="Includes 2 complete workshops per round lasting 2 weeks — 3 days per week.">شامل ورشتين كاملتين في كل دورة مدتها أسبوعان — ٣ أيام أسبوعياً.</div>
+      <div class="price-includes">
+        <div class="include-item"><span class="check">✦</span> <span data-ar="ورشتان متكاملتان في يوم واحد" data-en="2 integrated workshops in one day">ورشتان متكاملتان في يوم واحد</span></div>
+        <div class="include-item"><span class="check">✦</span> <span data-ar="٦ جلسات تفاعلية على مدار أسبوعين" data-en="6 interactive sessions over 2 weeks">٦ جلسات تفاعلية على مدار أسبوعين</span></div>
+        <div class="include-item"><span class="check">✦</span> <span data-ar="مدربون متخصصون ومؤهلون" data-en="Specialized and qualified instructors">مدربون متخصصون ومؤهلون</span></div>
+        <div class="include-item"><span class="check">✦</span> <span data-ar="مواد وأدوات الورشة مشمولة" data-en="Workshop materials and tools included">مواد وأدوات الورشة مشمولة</span></div>
+        <div class="include-item"><span class="check">✦</span> <span data-ar="شهادة رسمية من النادي العلمي الكويتي" data-en="Official Kuwait Science Club certificate">شهادة رسمية من النادي العلمي الكويتي</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ CERTIFICATE ═══════════ -->
+<section id="certificate">
+  <div class="container">
+    <div class="cert-wrapper reveal">
+      <span class="cert-icon">🏅</span>
+      <h2 class="cert-title" data-ar="شهادة رسمية من <span>النادي العلمي الكويتي</span>" data-en="Official <span>Kuwait Science Club</span> Certificate">شهادة رسمية من <span>النادي العلمي الكويتي</span></h2>
+      <p class="cert-desc" data-ar="جميع الطلاب المشاركين في المخيم الصيفي سيحصلون على شهادة معتمدة وموقعة من النادي العلمي الكويتي تُثبت إتمامهم للبرنامج العلمي بنجاح. شهادة تُضاف إلى ملفهم الأكاديمي وتُعزز مسيرتهم العلمية." data-en="All students participating in the summer camp will receive an accredited and signed certificate from Kuwait Science Club confirming successful completion of the scientific program — a valuable addition to their academic portfolio.">جميع الطلاب المشاركين في المخيم الصيفي سيحصلون على شهادة معتمدة وموقعة من النادي العلمي الكويتي تُثبت إتمامهم للبرنامج العلمي بنجاح. شهادة تُضاف إلى ملفهم الأكاديمي وتُعزز مسيرتهم العلمية.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ CONTACT ═══════════ -->
+<section id="contact">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label" data-ar="تواصل معنا" data-en="Get In Touch">تواصل معنا</span>
+      <h2 class="section-title" data-ar="نحن <span>هنا لمساعدتك</span>" data-en="We're <span>Here to Help</span>">نحن <span>هنا لمساعدتك</span></h2>
+      <div class="gold-line"></div>
+    </div>
+    <div class="contact-grid reveal">
+      <a href="tel:+96522247550" class="contact-card">
+        <span class="contact-icon">📞</span>
+        <div class="contact-label" data-ar="هاتف" data-en="Phone">هاتف</div>
+        <div class="contact-val">+965 2224 7550</div>
+      </a>
+      <a href="https://www.ksclub.org" target="_blank" class="contact-card" style="color:inherit">
+        <span class="contact-icon">🌐</span>
+        <div class="contact-label" data-ar="الموقع الإلكتروني" data-en="Website">الموقع الإلكتروني</div>
+        <div class="contact-val">ksclub.org</div>
+      </a>
+      <a href="https://www.instagram.com/kwtscienceclub" target="_blank" class="contact-card" style="color:inherit">
+        <span class="contact-icon">📸</span>
+        <div class="contact-label">Instagram</div>
+        <div class="contact-val">@kwtscienceclub</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer>
+  <p>© 2026 <span data-ar="النادي العلمي الكويتي" data-en="Kuwait Science Club">النادي العلمي الكويتي</span> · <span data-ar="جميع الحقوق محفوظة" data-en="All Rights Reserved">جميع الحقوق محفوظة</span></p>
+  <p style="margin-top:6px;font-size:12px" data-ar="المخيم الصيفي العلمي ٢٠٢٦ · الكويت" data-en="Science Summer Camp 2026 · Kuwait">المخيم الصيفي العلمي ٢٠٢٦ · الكويت</p>
+</footer>
+
+<script>
+  // ─── STARS ───
+  const canvas = document.getElementById('stars-canvas');
+  const ctx = canvas.getContext('2d');
+  let stars = [];
+
+  function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+  function initStars() {
+    stars = [];
+    for (let i = 0; i < 160; i++) {
+      stars.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 1.5 + 0.3,
+        a: Math.random(),
+        s: Math.random() * 0.003 + 0.001,
+        d: Math.random() > 0.5 ? 1 : -1
+      });
+    }
+  }
+  function drawStars() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    stars.forEach(s => {
+      s.a += s.s * s.d;
+      if (s.a > 1 || s.a < 0.1) s.d *= -1;
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(200,210,255,${s.a})`;
+      ctx.fill();
+    });
+    requestAnimationFrame(drawStars);
+  }
+  window.addEventListener('resize', () => { resize(); initStars(); });
+  resize(); initStars(); drawStars();
+
+  // ─── LANGUAGE ───
+  let lang = 'ar';
+  function toggleLang() {
+    lang = lang === 'ar' ? 'en' : 'ar';
+    const html = document.getElementById('html-root');
+    const btn = document.querySelector('.lang-toggle');
+
+    if (lang === 'en') {
+      html.setAttribute('dir', 'ltr');
+      html.setAttribute('lang', 'en');
+      html.classList.add('ltr');
+      btn.textContent = 'ع';
+    } else {
+      html.setAttribute('dir', 'rtl');
+      html.setAttribute('lang', 'ar');
+      html.classList.remove('ltr');
+      btn.textContent = 'EN';
+    }
+
+    document.querySelectorAll('[data-ar][data-en]').forEach(el => {
+      const val = el.getAttribute('data-' + lang);
+      if (val) el.innerHTML = val;
+    });
+  }
+
+  // ─── SCHEDULE TABS ───
+  function showSchedule(gender, btn) {
+    document.getElementById('sched-girls').classList.toggle('hidden', gender !== 'girls');
+    document.getElementById('sched-boys').classList.toggle('hidden', gender !== 'boys');
+    btn.closest('.gender-tabs').querySelectorAll('.g-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  // ─── WORKSHOP TABS ───
+  let wsGender = 'girls', wsAge = '8-10';
+  const genderBtns = [], ageBtns = [];
+
+  function switchWorkshops(type, val, btn) {
+    if (type === 'gender') {
+      wsGender = val;
+      btn.closest('.tab-group').querySelectorAll('.w-tab').forEach(t => t.classList.remove('active'));
+    } else {
+      wsAge = val;
+      btn.closest('.tab-group').querySelectorAll('.w-tab').forEach(t => t.classList.remove('active'));
+    }
+    btn.classList.add('active');
+    showWorkshops();
+  }
+
+  function showWorkshops() {
+    document.querySelectorAll('.ws-panel').forEach(p => p.classList.remove('active'));
+    const target = document.getElementById(`ws-${wsGender}-${wsAge}`);
+    if (target) target.classList.add('active');
+  }
+
+  // ─── SCROLL REVEAL ───
+  const isPDF = new URLSearchParams(window.location.search).get('pdf') === '1';
+  if (isPDF) {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+    document.querySelectorAll('.ws-panel').forEach(el => el.style.display = 'grid');
+    document.getElementById('sched-boys').classList.remove('hidden');
+  } else {
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(el => observer.observe(el));
+  }
+
+  // ─── NAV SCROLL ───
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    nav.style.boxShadow = window.scrollY > 60 ? '0 4px 30px rgba(0,0,0,0.4)' : 'none';
+  });
+</script>
+</body>
+</html>
